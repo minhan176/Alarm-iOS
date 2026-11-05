@@ -27,8 +27,8 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = 37
-        versionCode = 14
-        versionName = "7.1.7"
+        versionCode = 15
+        versionName = "7.1.8"
     }
 
     buildTypes {

@@ -16,7 +16,7 @@
     <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
     
     <application
-        android:label="Alarm Phone 17 OS 26"
+        android:label="Alarm Phone 17 OS 27"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <meta-data
