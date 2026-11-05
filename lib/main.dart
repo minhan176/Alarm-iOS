@@ -44,9 +44,9 @@ void main() {
   // Initialize AdMob non-blocking — don't await on main thread
   // (avoid blocking older devices like OPPO Android 9)
   try {
-    unawaited(MobileAds.instance.initialize());
+    // Deferred to _initializeServices() to prevent startup ANRs
   } catch (e) {
-    print('MobileAds init error: $e');
+    // Handled in AdService.initialize()
   }
 
   // Set up global error handling for graphics issues
@@ -115,6 +115,9 @@ void main() {
 
 Future<void> _initializeServices() async {
   await AlarmService.initialize();
+  // Initialize AdMob in background after first frame is drawn and window has focus.
+  // Prevents ANRs on low-end devices (Tecno J.N.VZ, Oppo WaitHoldingLocks).
+  unawaited(AdService.initialize());
   // Delay IAP restore by 3s so it never races with UI init on slow devices
   await Future<void>.delayed(const Duration(seconds: 3));
   await _restorePurchasesIfFirstLaunch();

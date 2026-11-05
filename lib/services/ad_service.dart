@@ -17,6 +17,25 @@ class AdService {
   static bool _isShowingInterstitialAd = false;
   static bool _isLoadingAppOpenAd = false;
   static bool _isLoadingInterstitialAd = false;
+  static bool _isInitialized = false;
+  static Completer<void>? _initCompleter;
+
+  /// Initializes MobileAds asynchronously and non-blocking in background.
+  static Future<void> initialize() async {
+    if (_isInitialized) return;
+    if (_initCompleter != null) return _initCompleter!.future;
+
+    _initCompleter = Completer<void>();
+    try {
+      await MobileAds.instance.initialize();
+      _isInitialized = true;
+      _initCompleter!.complete();
+      debugPrint('AdService: MobileAds initialized successfully.');
+    } catch (e) {
+      debugPrint('AdService: MobileAds init error: $e');
+      _initCompleter!.complete();
+    }
+  }
 
   static bool get isRingingScreenActive => _activeRingingScreensCount > 0;
   static bool get isInterstitialAdLoaded => _interstitialAd != null;
@@ -52,6 +71,8 @@ class AdService {
   static Future<bool> loadAppOpenAd() async {
     final isPro = await ProAccessService.isUnlocked();
     if (isPro) return false;
+
+    await initialize();
 
     if (_appOpenAd != null) return true;
 
@@ -100,6 +121,8 @@ class AdService {
   static Future<bool> loadInterstitialAd() async {
     final isPro = await ProAccessService.isUnlocked();
     if (isPro) return false;
+
+    await initialize();
 
     if (_interstitialAd != null) return true;
 
